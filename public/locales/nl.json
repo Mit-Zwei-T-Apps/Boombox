@@ -208,7 +208,8 @@
      "Falafel",
      "Croissant",
      "Ramen"
-    ]
+    ],
+    "desc": "Pizza, sushi en chocolade. Alles wat lekker smaakt."
    },
    "animals": {
     "label": "Dieren",
@@ -234,7 +235,8 @@
      "Vleermuis",
      "Schildpad",
      "Wolf"
-    ]
+    ],
+    "desc": "Van huiskat tot olifant. Wild, schattig en alles daartussen."
    },
    "places": {
     "label": "Plekken",
@@ -262,7 +264,8 @@
      "Strand",
      "Boerderij",
      "Sportschool"
-    ]
+    ],
+    "desc": "Steden, gebouwen en plekken die iedereen kent."
    },
    "things": {
     "label": "Dingen",
@@ -291,7 +294,8 @@
      "Camera",
      "Lamp",
      "Sleutel"
-    ]
+    ],
+    "desc": "Alledaagse voorwerpen die je thuis vindt."
    },
    "jobs": {
     "label": "Beroepen",
@@ -317,7 +321,8 @@
      "Rechter",
      "Strandwacht",
      "Barbier"
-    ]
+    ],
+    "desc": "Bakker, piloot, detective. Beroepen van A tot Z."
    },
    "sports": {
     "label": "Sport",
@@ -346,7 +351,8 @@
      "Klimmen",
      "Honkbal",
      "Darten"
-    ]
+    ],
+    "desc": "Voetbal, tennis, skiën en meer. Bewegen en zweten."
    },
    "countries": {
     "label": "Landen",
@@ -375,7 +381,8 @@
      "Portugal",
      "Kenia",
      "Thailand"
-    ]
+    ],
+    "desc": "Van Duitsland tot Japan. Landen over de hele wereld."
    },
    "vehicles": {
     "label": "Voertuigen",
@@ -404,7 +411,8 @@
      "Caravan",
      "Vrachtwagen",
      "Limousine"
-    ]
+    ],
+    "desc": "Fietsen, vliegtuigen en raketten. Alles wat rijdt en vliegt."
    },
    "clothes": {
     "label": "Kleding",
@@ -433,7 +441,8 @@
      "Rugzak",
      "Horloge",
      "Paraplu"
-    ]
+    ],
+    "desc": "Mutsen, sokken en jassen. Alles om aan te trekken."
    },
    "nature": {
     "label": "Natuur",
@@ -462,7 +471,8 @@
      "Duin",
      "Maan",
      "Ster"
-    ]
+    ],
+    "desc": "Vulkanen, regenbogen en watervallen. De natuur op haar best."
    },
    "school": {
     "label": "School",
@@ -491,7 +501,8 @@
      "Directeur",
      "Schoolbank",
      "Schoolbel"
-    ]
+    ],
+    "desc": "Schoolbord, huiswerk en pauze. Terug naar de klas."
    },
    "music": {
     "label": "Muziek",
@@ -520,7 +531,8 @@
      "Basgitaar",
      "Xylofoon",
      "Ukelele"
-    ]
+    ],
+    "desc": "Gitaar, piano, concerten. Alles wat geluid maakt."
    },
    "fantasy": {
     "label": "Fantasie",
@@ -549,6 +561,367 @@
      "Weerwolf",
      "Geest uit de fles",
      "Yeti"
+    ],
+    "desc": "Draken, tovenaars en eenhoorns. Magische werelden."
+   },
+   "easy": {
+    "label": "Eenvoudige woorden",
+    "desc": "Huis, boom of auto. Woorden die echt iedereen kent.",
+    "list": [
+     "Huis",
+     "Boom",
+     "Auto",
+     "Hond",
+     "Kat",
+     "Zon",
+     "Boek",
+     "Tafel",
+     "Stoel",
+     "Bal",
+     "Brood",
+     "Water",
+     "Raam",
+     "Deur",
+     "Bed",
+     "Schoen",
+     "Appel",
+     "Maan",
+     "Bloem",
+     "Klok",
+     "Telefoon",
+     "Vis",
+     "Melk",
+     "Trein"
+    ]
+   },
+   "christmas": {
+    "label": "Kerstmis",
+    "desc": "Cadeaus, kerstboom en koekjes. Het bekendste feest van het jaar.",
+    "list": [
+     "Kerstboom",
+     "Cadeaus",
+     "Koekjes",
+     "Kerstman",
+     "Adventskrans",
+     "Peperkoek",
+     "Glühwein",
+     "Rendier",
+     "Slee",
+     "Kaars",
+     "Ster",
+     "Sneeuwpop",
+     "Engelenhaar",
+     "Kerststal",
+     "Kerstmarkt",
+     "Gebakken appel",
+     "Verlanglijstje",
+     "Engel",
+     "Kerststol",
+     "Kerstbal",
+     "Kerstsok",
+     "Maretak",
+     "Lichtsnoer",
+     "Schoorsteen"
+    ]
+   },
+   "youth": {
+    "label": "Jongerentaal",
+    "desc": "Aura, goons of lowkey. Begrippen die je voelt voordat je ze uitlegt.",
+    "list": [
+     "Aura",
+     "Goon",
+     "Lowkey",
+     "Cringe",
+     "Sus",
+     "Slay",
+     "Rizz",
+     "Yeet",
+     "Cap",
+     "Bruh",
+     "Sigma",
+     "Skibidi",
+     "Mid",
+     "Ghosting",
+     "Vibe",
+     "Flex",
+     "Bussin",
+     "Based",
+     "Delulu",
+     "NPC",
+     "Drip",
+     "Ick",
+     "Cooked",
+     "Wallah"
+    ]
+   },
+   "boomer": {
+    "label": "Boomerwoorden",
+    "desc": "Fax, cassetterecorder en telefooncel. Taal van vroeger.",
+    "list": [
+     "Faxapparaat",
+     "Cassetterecorder",
+     "Telefooncel",
+     "Grammofoonplaat",
+     "Buizentelevisie",
+     "Draaischijf",
+     "Diaprojector",
+     "Typemachine",
+     "Walkman",
+     "Videotheek",
+     "Ansichtkaart",
+     "Telefoonboek",
+     "Floppy",
+     "Bandrecorder",
+     "Ponskaart",
+     "Cassettebandje",
+     "Buizenradio",
+     "Polaroid",
+     "Postzegel",
+     "Kortegolfradio",
+     "Zwart-witte tv",
+     "Zakagenda",
+     "Pieper",
+     "Antwoordapparaat"
+    ]
+   },
+   "cartoons": {
+    "label": "Tekenfilms",
+    "desc": "Cartoons, figuren en series van toen en nu. Kindertijd pur.",
+    "list": [
+     "SpongeBob",
+     "Mickey Mouse",
+     "Donald Duck",
+     "Bugs Bunny",
+     "Tom en Jerry",
+     "Scooby-Doo",
+     "Pink Panther",
+     "Bart Simpson",
+     "Peppa Pig",
+     "Winnie de Poeh",
+     "Garfield",
+     "Snoopy",
+     "Tweety",
+     "Asterix",
+     "Popeye",
+     "Smurfen",
+     "Woody Woodpecker",
+     "Road Runner",
+     "Daffy Duck",
+     "Pluto",
+     "Goofy",
+     "Minnie Mouse",
+     "Dora",
+     "Shaun het schaap"
+    ]
+   },
+   "superheroes": {
+    "label": "Superhelden",
+    "desc": "Batman, Spider-Man en Wonder Woman. Krachten, kostuums en grote schurken.",
+    "list": [
+     "Batman",
+     "Spider-Man",
+     "Superman",
+     "Wonder Woman",
+     "Iron Man",
+     "Thor",
+     "Hulk",
+     "Captain America",
+     "Black Panther",
+     "The Flash",
+     "Aquaman",
+     "Wolverine",
+     "Deadpool",
+     "Catwoman",
+     "Joker",
+     "Thanos",
+     "Loki",
+     "Black Widow",
+     "Doctor Strange",
+     "Ant-Man",
+     "Green Lantern",
+     "Robin",
+     "Batgirl",
+     "Captain Marvel"
+    ]
+   },
+   "anime": {
+    "label": "Anime",
+    "desc": "One Piece, Naruto en Dragon Ball. Epische gevechten en iconische figuren.",
+    "list": [
+     "Naruto",
+     "Goku",
+     "Luffy",
+     "Pikachu",
+     "Sailor Moon",
+     "Totoro",
+     "Death Note",
+     "Attack on Titan",
+     "Dragon Ball",
+     "One Piece",
+     "Demon Slayer",
+     "Doraemon",
+     "Astro Boy",
+     "Sasuke",
+     "Vegeta",
+     "Spirited Away",
+     "My Hero Academia",
+     "Pokémon",
+     "Bleach",
+     "Fairy Tail",
+     "Studio Ghibli",
+     "Ash Ketchum",
+     "Tokyo Ghoul",
+     "Jujutsu Kaisen"
+    ]
+   },
+   "movies": {
+    "label": "Films & series",
+    "desc": "Blockbusters, serie-hits en cultfilms. Grote namen, grote werelden.",
+    "list": [
+     "Titanic",
+     "Avatar",
+     "Shrek",
+     "Frozen",
+     "Harry Potter",
+     "Star Wars",
+     "Jurassic Park",
+     "The Lion King",
+     "Toy Story",
+     "Finding Nemo",
+     "The Matrix",
+     "Stranger Things",
+     "Squid Game",
+     "The Simpsons",
+     "Friends",
+     "Game of Thrones",
+     "Breaking Bad",
+     "Barbie",
+     "Minions",
+     "Cars",
+     "Up",
+     "Ghostbusters",
+     "Home Alone",
+     "In de ban van de ring"
+    ]
+   },
+   "games": {
+    "label": "Videogames",
+    "desc": "Minecraft, Mario en Fortnite. Games die iedereen wel gespeeld heeft.",
+    "list": [
+     "Minecraft",
+     "Tetris",
+     "Pac-Man",
+     "Super Mario",
+     "Zelda",
+     "Fortnite",
+     "Among Us",
+     "Pokémon",
+     "FIFA",
+     "GTA",
+     "Roblox",
+     "Sonic",
+     "Fall Guys",
+     "Mario Kart",
+     "Clash Royale",
+     "Candy Crush",
+     "Call of Duty",
+     "League of Legends",
+     "Animal Crossing",
+     "Rocket League",
+     "Overwatch",
+     "Brawl Stars",
+     "Subway Surfers",
+     "Angry Birds"
+    ]
+   },
+   "brands": {
+    "label": "Merken",
+    "desc": "Nike, Apple en Coca-Cola. Logo's en namen die je meteen kent.",
+    "list": [
+     "Nike",
+     "Apple",
+     "Coca-Cola",
+     "McDonald's",
+     "IKEA",
+     "Adidas",
+     "Samsung",
+     "Google",
+     "Amazon",
+     "Netflix",
+     "Lego",
+     "Nintendo",
+     "Red Bull",
+     "Starbucks",
+     "Tesla",
+     "Haribo",
+     "Nutella",
+     "YouTube",
+     "Spotify",
+     "Disney",
+     "Ferrari",
+     "PlayStation",
+     "Zara",
+     "Albert Heijn"
+    ]
+   },
+   "boardgames": {
+    "label": "Bordspellen",
+    "desc": "Monopoly, Uno en Mens erger je niet. Klassiekers voor elke spelavond.",
+    "list": [
+     "Monopoly",
+     "Uno",
+     "Schaken",
+     "Dammen",
+     "Mens erger je niet",
+     "Scrabble",
+     "Catan",
+     "Risk",
+     "Cluedo",
+     "Jenga",
+     "Domino",
+     "Memory",
+     "Mikado",
+     "Backgammon",
+     "Poker",
+     "Dobbelstenen",
+     "Pictionary",
+     "Twister",
+     "Carcassonne",
+     "Zeeslag",
+     "Vier op een rij",
+     "Bingo",
+     "Puzzel",
+     "Rummikub"
+    ]
+   },
+   "football": {
+    "label": "Voetbal",
+    "desc": "Doelpunten, buitenspel en strafschoppen. De populairste sport ter wereld.",
+    "list": [
+     "Strafschop",
+     "Buitenspel",
+     "Keeper",
+     "Hoekschop",
+     "Vrije trap",
+     "Rode kaart",
+     "Scheidsrechter",
+     "Stadion",
+     "Spits",
+     "Kopbal",
+     "Dribbelen",
+     "Champions League",
+     "Wereldkampioenschap",
+     "Shirt",
+     "Doelpunt",
+     "Inworp",
+     "Eigen doelpunt",
+     "Gele kaart",
+     "Wissel",
+     "Hattrick",
+     "Sliding",
+     "Supporters",
+     "Aanvoerder",
+     "Transfer"
     ]
    }
   },
@@ -1334,5 +1707,16 @@
  "wolf.noWolf": "Weerwolven kunnen geen weerwolf kiezen.",
  "ww.winLovers": "De geliefden winnen!",
  "wolf.bots": "Bots",
- "wolf.bots.d": "Computerspelers die rollen krijgen en meespelen. Speel alleen of vul de tafel aan."
+ "wolf.bots.d": "Computerspelers die rollen krijgen en meespelen. Speel alleen of vul de tafel aan.",
+ "cat.title": "Categorieën",
+ "cat.tab.own": "Eigen",
+ "cat.tab.pop": "Populair",
+ "cat.tab.general": "Algemeen",
+ "cat.tab.ent": "Entertainment",
+ "cat.tab.sport": "Sport & spellen",
+ "cat.allCats": "Alle categorieën",
+ "cat.nSel": "{n} gekozen",
+ "cat.reset": "Alles kiezen",
+ "cat.done": "Klaar",
+ "cat.ownHint": "Eigen woorden voegt de beheerder toe in het adminpaneel."
 }

@@ -206,7 +206,8 @@
      "Falafel",
      "Croissant",
      "Ramen"
-    ]
+    ],
+    "desc": "Pizza, sushi and chocolate. Everything that tastes good."
    },
    "animals": {
     "label": "Animals",
@@ -232,7 +233,8 @@
      "Bat",
      "Turtle",
      "Wolf"
-    ]
+    ],
+    "desc": "From house cat to elephant. Wild, cute and everything in between."
    },
    "places": {
     "label": "Places",
@@ -260,7 +262,8 @@
      "Beach",
      "Farm",
      "Gym"
-    ]
+    ],
+    "desc": "Cities, buildings and spots everybody knows."
    },
    "things": {
     "label": "Things",
@@ -289,7 +292,8 @@
      "Camera",
      "Lamp",
      "Key"
-    ]
+    ],
+    "desc": "Everyday objects you can find at home."
    },
    "jobs": {
     "label": "Jobs",
@@ -315,7 +319,8 @@
      "Judge",
      "Lifeguard",
      "Barber"
-    ]
+    ],
+    "desc": "Baker, pilot, detective. Jobs from A to Z."
    },
    "sports": {
     "label": "Sports",
@@ -344,7 +349,8 @@
      "Climbing",
      "Baseball",
      "Darts"
-    ]
+    ],
+    "desc": "Football, tennis, skiing and more. Moving and sweating."
    },
    "countries": {
     "label": "Countries",
@@ -373,7 +379,8 @@
      "Portugal",
      "Kenya",
      "Thailand"
-    ]
+    ],
+    "desc": "From Germany to Japan. Countries around the world."
    },
    "vehicles": {
     "label": "Vehicles",
@@ -402,7 +409,8 @@
      "Caravan",
      "Truck",
      "Limousine"
-    ]
+    ],
+    "desc": "Bikes, planes and rockets. All that moves."
    },
    "clothes": {
     "label": "Clothes",
@@ -431,7 +439,8 @@
      "Backpack",
      "Watch",
      "Umbrella"
-    ]
+    ],
+    "desc": "Hats, socks and jackets. Things you wear."
    },
    "nature": {
     "label": "Nature",
@@ -460,7 +469,8 @@
      "Dune",
      "Moon",
      "Star"
-    ]
+    ],
+    "desc": "Volcanoes, rainbows and waterfalls. Mother Nature at her best."
    },
    "school": {
     "label": "School",
@@ -489,7 +499,8 @@
      "Principal",
      "Desk",
      "Bell"
-    ]
+    ],
+    "desc": "Blackboard, homework and recess. Back to class."
    },
    "music": {
     "label": "Music",
@@ -518,7 +529,8 @@
      "Bass",
      "Xylophone",
      "Ukulele"
-    ]
+    ],
+    "desc": "Guitar, piano, concerts. Everything that makes noise."
    },
    "fantasy": {
     "label": "Fantasy",
@@ -547,6 +559,367 @@
      "Werewolf",
      "Genie",
      "Yeti"
+    ],
+    "desc": "Dragons, wizards and unicorns. Magical worlds."
+   },
+   "easy": {
+    "label": "Easy words",
+    "desc": "House, tree or car. Words everybody knows.",
+    "list": [
+     "House",
+     "Tree",
+     "Car",
+     "Dog",
+     "Cat",
+     "Sun",
+     "Book",
+     "Table",
+     "Chair",
+     "Ball",
+     "Bread",
+     "Water",
+     "Window",
+     "Door",
+     "Bed",
+     "Shoe",
+     "Apple",
+     "Moon",
+     "Flower",
+     "Clock",
+     "Phone",
+     "Fish",
+     "Milk",
+     "Train"
+    ]
+   },
+   "christmas": {
+    "label": "Christmas",
+    "desc": "Presents, fir tree and cookies. The best-known festival of the year.",
+    "list": [
+     "Christmas tree",
+     "Presents",
+     "Cookies",
+     "Santa Claus",
+     "Advent wreath",
+     "Gingerbread",
+     "Mulled wine",
+     "Reindeer",
+     "Sleigh",
+     "Candle",
+     "Star",
+     "Snowman",
+     "Tinsel",
+     "Nativity scene",
+     "Christmas market",
+     "Baked apple",
+     "Wish list",
+     "Angel",
+     "Stollen",
+     "Bauble",
+     "Stocking",
+     "Mistletoe",
+     "Fairy lights",
+     "Chimney"
+    ]
+   },
+   "youth": {
+    "label": "Youth slang",
+    "desc": "Aura, goons or lowkey. Terms you feel before you explain them.",
+    "list": [
+     "Aura",
+     "Goon",
+     "Lowkey",
+     "Cringe",
+     "Sus",
+     "Slay",
+     "Rizz",
+     "Yeet",
+     "Cap",
+     "Bruh",
+     "Sigma",
+     "Skibidi",
+     "Mid",
+     "Ghosting",
+     "Vibe",
+     "Flex",
+     "Bussin",
+     "Based",
+     "Delulu",
+     "NPC",
+     "Drip",
+     "Ick",
+     "Cooked",
+     "Mewing"
+    ]
+   },
+   "boomer": {
+    "label": "Boomer words",
+    "desc": "Fax, cassette recorder and phone booth. Language from the old days.",
+    "list": [
+     "Fax machine",
+     "Cassette recorder",
+     "Phone booth",
+     "Vinyl record",
+     "Tube TV",
+     "Rotary phone",
+     "Slide projector",
+     "Typewriter",
+     "Walkman",
+     "Video store",
+     "Postcard",
+     "Phone book",
+     "Floppy disk",
+     "Reel-to-reel",
+     "Punch card",
+     "Cassette",
+     "Tube radio",
+     "Polaroid",
+     "Postage stamp",
+     "Shortwave radio",
+     "Black-and-white TV",
+     "Pocket diary",
+     "Pager",
+     "Answering machine"
+    ]
+   },
+   "cartoons": {
+    "label": "Cartoons",
+    "desc": "Cartoons, characters and shows from then and now. Pure childhood.",
+    "list": [
+     "SpongeBob",
+     "Mickey Mouse",
+     "Donald Duck",
+     "Bugs Bunny",
+     "Tom and Jerry",
+     "Scooby-Doo",
+     "Pink Panther",
+     "Bart Simpson",
+     "Peppa Pig",
+     "Winnie the Pooh",
+     "Garfield",
+     "Snoopy",
+     "Tweety",
+     "Asterix",
+     "Popeye",
+     "Smurfs",
+     "Woody Woodpecker",
+     "Road Runner",
+     "Daffy Duck",
+     "Pluto",
+     "Goofy",
+     "Minnie Mouse",
+     "Dora",
+     "Shaun the Sheep"
+    ]
+   },
+   "superheroes": {
+    "label": "Superheroes",
+    "desc": "Batman, Spider-Man and Wonder Woman. Powers, costumes and great villains.",
+    "list": [
+     "Batman",
+     "Spider-Man",
+     "Superman",
+     "Wonder Woman",
+     "Iron Man",
+     "Thor",
+     "Hulk",
+     "Captain America",
+     "Black Panther",
+     "The Flash",
+     "Aquaman",
+     "Wolverine",
+     "Deadpool",
+     "Catwoman",
+     "Joker",
+     "Thanos",
+     "Loki",
+     "Black Widow",
+     "Doctor Strange",
+     "Ant-Man",
+     "Green Lantern",
+     "Robin",
+     "Batgirl",
+     "Captain Marvel"
+    ]
+   },
+   "anime": {
+    "label": "Anime",
+    "desc": "One Piece, Naruto and Dragon Ball. Epic fights and iconic figures.",
+    "list": [
+     "Naruto",
+     "Goku",
+     "Luffy",
+     "Pikachu",
+     "Sailor Moon",
+     "Totoro",
+     "Death Note",
+     "Attack on Titan",
+     "Dragon Ball",
+     "One Piece",
+     "Demon Slayer",
+     "Doraemon",
+     "Astro Boy",
+     "Sasuke",
+     "Vegeta",
+     "Spirited Away",
+     "My Hero Academia",
+     "Pokémon",
+     "Bleach",
+     "Fairy Tail",
+     "Studio Ghibli",
+     "Ash Ketchum",
+     "Tokyo Ghoul",
+     "Jujutsu Kaisen"
+    ]
+   },
+   "movies": {
+    "label": "Movies & series",
+    "desc": "Blockbusters, series hits and cult titles. Big names, big worlds.",
+    "list": [
+     "Titanic",
+     "Avatar",
+     "Shrek",
+     "Frozen",
+     "Harry Potter",
+     "Star Wars",
+     "Jurassic Park",
+     "The Lion King",
+     "Toy Story",
+     "Finding Nemo",
+     "The Matrix",
+     "Stranger Things",
+     "Squid Game",
+     "The Simpsons",
+     "Friends",
+     "Game of Thrones",
+     "Breaking Bad",
+     "Barbie",
+     "Minions",
+     "Cars",
+     "Up",
+     "Ghostbusters",
+     "Home Alone",
+     "Lord of the Rings"
+    ]
+   },
+   "games": {
+    "label": "Video games",
+    "desc": "Minecraft, Mario and Fortnite. Games everybody has played.",
+    "list": [
+     "Minecraft",
+     "Tetris",
+     "Pac-Man",
+     "Super Mario",
+     "Zelda",
+     "Fortnite",
+     "Among Us",
+     "Pokémon",
+     "FIFA",
+     "GTA",
+     "Roblox",
+     "Sonic",
+     "Fall Guys",
+     "Mario Kart",
+     "Clash Royale",
+     "Candy Crush",
+     "Call of Duty",
+     "League of Legends",
+     "Animal Crossing",
+     "Rocket League",
+     "Overwatch",
+     "Brawl Stars",
+     "Subway Surfers",
+     "Angry Birds"
+    ]
+   },
+   "brands": {
+    "label": "Brands",
+    "desc": "Nike, Apple and Coca-Cola. Logos and names you know at once.",
+    "list": [
+     "Nike",
+     "Apple",
+     "Coca-Cola",
+     "McDonald's",
+     "IKEA",
+     "Adidas",
+     "Samsung",
+     "Google",
+     "Amazon",
+     "Netflix",
+     "Lego",
+     "Nintendo",
+     "Red Bull",
+     "Starbucks",
+     "Tesla",
+     "Haribo",
+     "Nutella",
+     "YouTube",
+     "Spotify",
+     "Disney",
+     "Ferrari",
+     "PlayStation",
+     "Zara",
+     "Lufthansa"
+    ]
+   },
+   "boardgames": {
+    "label": "Board games",
+    "desc": "Monopoly, Uno and Ludo. Classics for every game night.",
+    "list": [
+     "Monopoly",
+     "Uno",
+     "Chess",
+     "Checkers",
+     "Ludo",
+     "Scrabble",
+     "Catan",
+     "Risk",
+     "Cluedo",
+     "Jenga",
+     "Dominoes",
+     "Memory",
+     "Pick-up sticks",
+     "Backgammon",
+     "Poker",
+     "Dice",
+     "Pictionary",
+     "Twister",
+     "Carcassonne",
+     "Battleship",
+     "Connect Four",
+     "Bingo",
+     "Jigsaw puzzle",
+     "Rummy"
+    ]
+   },
+   "football": {
+    "label": "Football",
+    "desc": "Goals, offside and penalties. The most popular sport in the world.",
+    "list": [
+     "Penalty",
+     "Offside",
+     "Goalkeeper",
+     "Corner",
+     "Free kick",
+     "Red card",
+     "Referee",
+     "Stadium",
+     "Striker",
+     "Header",
+     "Dribbling",
+     "Champions League",
+     "World Cup",
+     "Jersey",
+     "Goal",
+     "Throw-in",
+     "Own goal",
+     "Yellow card",
+     "Substitution",
+     "Hat trick",
+     "Tackle",
+     "Fans",
+     "Captain",
+     "Transfer"
     ]
    }
   },
@@ -1334,5 +1707,16 @@
  "wolf.noWolf": "Werewolves can't pick one of their own.",
  "ww.winLovers": "The lovers win!",
  "wolf.bots": "Bots",
- "wolf.bots.d": "Computer players who take roles and play along. Play alone or fill up the table."
+ "wolf.bots.d": "Computer players who take roles and play along. Play alone or fill up the table.",
+ "cat.title": "Categories",
+ "cat.tab.own": "Custom",
+ "cat.tab.pop": "Popular",
+ "cat.tab.general": "General",
+ "cat.tab.ent": "Entertainment",
+ "cat.tab.sport": "Sports & games",
+ "cat.allCats": "All categories",
+ "cat.nSel": "{n} selected",
+ "cat.reset": "Select all",
+ "cat.done": "Done",
+ "cat.ownHint": "Your own words are added by the host in the admin area."
 }

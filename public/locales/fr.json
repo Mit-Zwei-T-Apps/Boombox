@@ -208,7 +208,8 @@
      "Falafel",
      "Croissant",
      "Ramen"
-    ]
+    ],
+    "desc": "Pizza, sushi et chocolat. Tout ce qui est bon."
    },
    "animals": {
     "label": "Animaux",
@@ -234,7 +235,8 @@
      "Chauve-souris",
      "Tortue",
      "Loup"
-    ]
+    ],
+    "desc": "Du chat à l'éléphant. Sauvages, mignons et tout le reste."
    },
    "places": {
     "label": "Lieux",
@@ -262,7 +264,8 @@
      "Plage",
      "Ferme",
      "Salle de sport"
-    ]
+    ],
+    "desc": "Villes, bâtiments et lieux que tout le monde connaît."
    },
    "things": {
     "label": "Objets",
@@ -291,7 +294,8 @@
      "Appareil photo",
      "Lampe",
      "Clé"
-    ]
+    ],
+    "desc": "Objets du quotidien qu'on trouve à la maison."
    },
    "jobs": {
     "label": "Métiers",
@@ -317,7 +321,8 @@
      "Juge",
      "Maître-nageur",
      "Barbier"
-    ]
+    ],
+    "desc": "Boulanger, pilote, détective. Des métiers de A à Z."
    },
    "sports": {
     "label": "Sport",
@@ -346,7 +351,8 @@
      "Escalade",
      "Baseball",
      "Fléchettes"
-    ]
+    ],
+    "desc": "Football, tennis, ski et plus. Bouger et transpirer."
    },
    "countries": {
     "label": "Pays",
@@ -375,7 +381,8 @@
      "Portugal",
      "Kenya",
      "Thaïlande"
-    ]
+    ],
+    "desc": "De l'Allemagne au Japon. Des pays du monde entier."
    },
    "vehicles": {
     "label": "Véhicules",
@@ -404,7 +411,8 @@
      "Caravane",
      "Camion",
      "Limousine"
-    ]
+    ],
+    "desc": "Vélos, avions et fusées. Tout ce qui roule et vole."
    },
    "clothes": {
     "label": "Vêtements",
@@ -433,7 +441,8 @@
      "Sac à dos",
      "Montre",
      "Parapluie"
-    ]
+    ],
+    "desc": "Bonnets, chaussettes et vestes. Tout ce qu'on porte."
    },
    "nature": {
     "label": "Nature",
@@ -462,7 +471,8 @@
      "Dune",
      "Lune",
      "Étoile"
-    ]
+    ],
+    "desc": "Volcans, arcs-en-ciel et cascades. La nature au sommet."
    },
    "school": {
     "label": "École",
@@ -491,7 +501,8 @@
      "Directeur",
      "Pupitre",
      "Sonnerie"
-    ]
+    ],
+    "desc": "Tableau, devoirs et récré. De retour en classe."
    },
    "music": {
     "label": "Musique",
@@ -520,7 +531,8 @@
      "Basse",
      "Xylophone",
      "Ukulélé"
-    ]
+    ],
+    "desc": "Guitare, piano, concerts. Tout ce qui fait du bruit."
    },
    "fantasy": {
     "label": "Fantasy",
@@ -549,6 +561,367 @@
      "Loup-garou",
      "Génie",
      "Yéti"
+    ],
+    "desc": "Dragons, magiciens et licornes. Des mondes magiques."
+   },
+   "easy": {
+    "label": "Mots simples",
+    "desc": "Maison, arbre ou voiture. Des mots que tout le monde connaît.",
+    "list": [
+     "Maison",
+     "Arbre",
+     "Voiture",
+     "Chien",
+     "Chat",
+     "Soleil",
+     "Livre",
+     "Table",
+     "Chaise",
+     "Ballon",
+     "Pain",
+     "Eau",
+     "Fenêtre",
+     "Porte",
+     "Lit",
+     "Chaussure",
+     "Pomme",
+     "Lune",
+     "Fleur",
+     "Horloge",
+     "Téléphone",
+     "Poisson",
+     "Lait",
+     "Train"
+    ]
+   },
+   "christmas": {
+    "label": "Noël",
+    "desc": "Cadeaux, sapin et biscuits. La fête la plus connue de l'année.",
+    "list": [
+     "Sapin",
+     "Cadeaux",
+     "Biscuits",
+     "Père Noël",
+     "Couronne de l'Avent",
+     "Pain d'épices",
+     "Vin chaud",
+     "Renne",
+     "Traîneau",
+     "Bougie",
+     "Étoile",
+     "Bonhomme de neige",
+     "Guirlande",
+     "Crèche",
+     "Marché de Noël",
+     "Pomme au four",
+     "Liste de souhaits",
+     "Ange",
+     "Bûche de Noël",
+     "Boule de Noël",
+     "Chaussette de Noël",
+     "Gui",
+     "Guirlande lumineuse",
+     "Cheminée"
+    ]
+   },
+   "youth": {
+    "label": "Mots de jeunes",
+    "desc": "Aura, goon ou lowkey. Des mots qu'on ressent avant de les expliquer.",
+    "list": [
+     "Aura",
+     "Goon",
+     "Lowkey",
+     "Cringe",
+     "Sus",
+     "Slay",
+     "Rizz",
+     "Yeet",
+     "Cap",
+     "Bruh",
+     "Sigma",
+     "Skibidi",
+     "Mid",
+     "Ghosting",
+     "Vibe",
+     "Flex",
+     "Bussin",
+     "Based",
+     "Delulu",
+     "NPC",
+     "Drip",
+     "Ick",
+     "Cooked",
+     "Wesh"
+    ]
+   },
+   "boomer": {
+    "label": "Mots de boomers",
+    "desc": "Fax, magnétophone et cabine téléphonique. La langue d'avant.",
+    "list": [
+     "Fax",
+     "Magnétophone",
+     "Cabine téléphonique",
+     "Disque vinyle",
+     "Télé cathodique",
+     "Téléphone à cadran",
+     "Projecteur de diapos",
+     "Machine à écrire",
+     "Walkman",
+     "Vidéoclub",
+     "Carte postale",
+     "Annuaire",
+     "Disquette",
+     "Magnétophone à bandes",
+     "Carte perforée",
+     "Cassette",
+     "Poste à lampes",
+     "Polaroid",
+     "Timbre",
+     "Radio à ondes courtes",
+     "Télé noir et blanc",
+     "Agenda de poche",
+     "Bipeur",
+     "Répondeur"
+    ]
+   },
+   "cartoons": {
+    "label": "Dessins animés",
+    "desc": "Cartoons, personnages et séries d'hier et d'aujourd'hui. L'enfance pure.",
+    "list": [
+     "Bob l'éponge",
+     "Mickey",
+     "Donald",
+     "Bugs Bunny",
+     "Tom et Jerry",
+     "Scooby-Doo",
+     "La Panthère rose",
+     "Bart Simpson",
+     "Peppa Pig",
+     "Winnie l'ourson",
+     "Garfield",
+     "Snoopy",
+     "Titi",
+     "Astérix",
+     "Popeye",
+     "Les Schtroumpfs",
+     "Woody Woodpecker",
+     "Bip Bip",
+     "Daffy Duck",
+     "Pluto",
+     "Dingo",
+     "Minnie",
+     "Dora",
+     "Shaun le mouton"
+    ]
+   },
+   "superheroes": {
+    "label": "Super-héros",
+    "desc": "Batman, Spider-Man et Wonder Woman. Pouvoirs, costumes et grands méchants.",
+    "list": [
+     "Batman",
+     "Spider-Man",
+     "Superman",
+     "Wonder Woman",
+     "Iron Man",
+     "Thor",
+     "Hulk",
+     "Captain America",
+     "Black Panther",
+     "Flash",
+     "Aquaman",
+     "Wolverine",
+     "Deadpool",
+     "Catwoman",
+     "Joker",
+     "Thanos",
+     "Loki",
+     "Black Widow",
+     "Doctor Strange",
+     "Ant-Man",
+     "Green Lantern",
+     "Robin",
+     "Batgirl",
+     "Captain Marvel"
+    ]
+   },
+   "anime": {
+    "label": "Anime",
+    "desc": "One Piece, Naruto et Dragon Ball. Combats épiques et personnages cultes.",
+    "list": [
+     "Naruto",
+     "Goku",
+     "Luffy",
+     "Pikachu",
+     "Sailor Moon",
+     "Totoro",
+     "Death Note",
+     "L'Attaque des Titans",
+     "Dragon Ball",
+     "One Piece",
+     "Demon Slayer",
+     "Doraemon",
+     "Astro Boy",
+     "Sasuke",
+     "Vegeta",
+     "Le Voyage de Chihiro",
+     "My Hero Academia",
+     "Pokémon",
+     "Bleach",
+     "Fairy Tail",
+     "Studio Ghibli",
+     "Sacha",
+     "Tokyo Ghoul",
+     "Jujutsu Kaisen"
+    ]
+   },
+   "movies": {
+    "label": "Films & séries",
+    "desc": "Blockbusters, séries cultes et classiques. De grands noms, de grands mondes.",
+    "list": [
+     "Titanic",
+     "Avatar",
+     "Shrek",
+     "La Reine des neiges",
+     "Harry Potter",
+     "Star Wars",
+     "Jurassic Park",
+     "Le Roi lion",
+     "Toy Story",
+     "Le Monde de Nemo",
+     "Matrix",
+     "Stranger Things",
+     "Squid Game",
+     "Les Simpson",
+     "Friends",
+     "Game of Thrones",
+     "Breaking Bad",
+     "Barbie",
+     "Les Minions",
+     "Cars",
+     "Là-haut",
+     "SOS Fantômes",
+     "Maman j'ai raté l'avion",
+     "Le Seigneur des anneaux"
+    ]
+   },
+   "games": {
+    "label": "Jeux vidéo",
+    "desc": "Minecraft, Mario et Fortnite. Des jeux auxquels tout le monde a joué.",
+    "list": [
+     "Minecraft",
+     "Tetris",
+     "Pac-Man",
+     "Super Mario",
+     "Zelda",
+     "Fortnite",
+     "Among Us",
+     "Pokémon",
+     "FIFA",
+     "GTA",
+     "Roblox",
+     "Sonic",
+     "Fall Guys",
+     "Mario Kart",
+     "Clash Royale",
+     "Candy Crush",
+     "Call of Duty",
+     "League of Legends",
+     "Animal Crossing",
+     "Rocket League",
+     "Overwatch",
+     "Brawl Stars",
+     "Subway Surfers",
+     "Angry Birds"
+    ]
+   },
+   "brands": {
+    "label": "Marques",
+    "desc": "Nike, Apple et Coca-Cola. Des logos et des noms qu'on reconnaît tout de suite.",
+    "list": [
+     "Nike",
+     "Apple",
+     "Coca-Cola",
+     "McDonald's",
+     "IKEA",
+     "Adidas",
+     "Samsung",
+     "Google",
+     "Amazon",
+     "Netflix",
+     "Lego",
+     "Nintendo",
+     "Red Bull",
+     "Starbucks",
+     "Tesla",
+     "Haribo",
+     "Nutella",
+     "YouTube",
+     "Spotify",
+     "Disney",
+     "Ferrari",
+     "PlayStation",
+     "Zara",
+     "Renault"
+    ]
+   },
+   "boardgames": {
+    "label": "Jeux de société",
+    "desc": "Monopoly, Uno et Petits chevaux. Des classiques pour chaque soirée.",
+    "list": [
+     "Monopoly",
+     "Uno",
+     "Échecs",
+     "Dames",
+     "Petits chevaux",
+     "Scrabble",
+     "Catane",
+     "Risk",
+     "Cluedo",
+     "Jenga",
+     "Dominos",
+     "Memory",
+     "Mikado",
+     "Backgammon",
+     "Poker",
+     "Dés",
+     "Pictionary",
+     "Twister",
+     "Carcassonne",
+     "Bataille navale",
+     "Puissance 4",
+     "Loto",
+     "Puzzle",
+     "Rami"
+    ]
+   },
+   "football": {
+    "label": "Football",
+    "desc": "Buts, hors-jeu et penaltys. Le sport le plus populaire au monde.",
+    "list": [
+     "Penalty",
+     "Hors-jeu",
+     "Gardien",
+     "Corner",
+     "Coup franc",
+     "Carton rouge",
+     "Arbitre",
+     "Stade",
+     "Attaquant",
+     "Tête",
+     "Dribble",
+     "Ligue des champions",
+     "Coupe du monde",
+     "Maillot",
+     "But",
+     "Touche",
+     "But contre son camp",
+     "Carton jaune",
+     "Remplacement",
+     "Triplé",
+     "Tacle",
+     "Supporters",
+     "Capitaine",
+     "Transfert"
     ]
    }
   },
@@ -1334,5 +1707,16 @@
  "wolf.noWolf": "Les loups-garous ne peuvent pas choisir l'un des leurs.",
  "ww.winLovers": "Les amoureux gagnent !",
  "wolf.bots": "Bots",
- "wolf.bots.d": "Joueurs ordinateur qui prennent des rôles et jouent avec vous. Jouez seul ou complétez la table."
+ "wolf.bots.d": "Joueurs ordinateur qui prennent des rôles et jouent avec vous. Jouez seul ou complétez la table.",
+ "cat.title": "Catégories",
+ "cat.tab.own": "Perso",
+ "cat.tab.pop": "Populaire",
+ "cat.tab.general": "Général",
+ "cat.tab.ent": "Divertissement",
+ "cat.tab.sport": "Sport & jeux",
+ "cat.allCats": "Toutes les catégories",
+ "cat.nSel": "{n} choisies",
+ "cat.reset": "Tout choisir",
+ "cat.done": "Terminé",
+ "cat.ownHint": "Les mots personnalisés sont ajoutés par l'hôte dans l'espace admin."
 }

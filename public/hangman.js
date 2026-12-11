@@ -10,16 +10,15 @@ window.TPHangman = function (TP) {
     return d.charAt(0);
   }
   function isLetter(ch) { return /[A-Z]/.test(base(ch)); }
-  function pickWord(cat) {
-    var words = TP.D('words'), keys = Object.keys(words), pool;
-    pool = cat === 'all' || !words[cat] ? [].concat.apply([], keys.map(function (k) { return words[k].list; })) : words[cat].list;
+  function pickWord(cats) {
+    var words = TP.D('words'), pool = TP.catPool(words, cats);
     pool = pool.filter(function (w) { return String(w).replace(/[^A-Za-zÀ-ÿß]/g, '').length >= 3; });
     var u = new Uint32Array(1); try { crypto.getRandomValues(u); } catch (e) { u[0] = Math.floor(Math.random() * 4294967295); }
     return pool[u[0] % pool.length];
   }
   function newGame(word) {
     var w = String(word).trim().toUpperCase().slice(0, 30);
-    return { word: w, max: { easy: 10, medium: 8, hard: 6 }[S.cfg.diff] || 8, base: w.split('').map(base), guessed: [], wrong: 0, turn: Math.floor(Math.random() * Math.max(1, S.players.length)), done: null, cat: S.cfg.hm.cat };
+    return { word: w, max: { easy: 10, medium: 8, hard: 6 }[S.cfg.diff] || 8, base: w.split('').map(base), guessed: [], wrong: 0, turn: Math.floor(Math.random() * Math.max(1, S.players.length)), done: null, cats: S.cfg.hm.cats.slice() };
   }
   function figure(wrong, max) {
     var n = wrong >= max ? 8 : Math.ceil(wrong * 8 / max);
@@ -31,18 +30,14 @@ window.TPHangman = function (TP) {
   }
 
   V.hangmanSetup = function () {
-    var words = TP.D('words'), c = S.cfg.hm;
-    var cats = ['all'].concat(Object.keys(words)).map(function (k) {
-      return '<button class="chip' + (c.cat === k ? ' on' : '') + '" data-act="hmcat" data-a="' + k + '">' + (k === 'all' ? T('imp.all') : esc(words[k].label)) + '</button>';
-    }).join('') + '<button class="chip' + (c.cat === 'own' ? ' on' : '') + '" data-act="hmcat" data-a="own">' + T('hm.own') + '</button>';
-    return TP.top(t('g.hangman')) + '<div class="panel"><div class="label">' + T('hm.topic') + '</div><div class="chips">' + cats + '</div>' +
-      (c.cat === 'own' ? '<p class="hint">' + T('hm.ownHint') + '</p>' : '') + '</div>' + TP.diffChips() + '<button class="btn lilac" data-act="hmstart">' + T('hm.start') + '</button>';
+    var c = S.cfg.hm;
+    return TP.top(t('g.hangman')) + (c.own ? '' : TP.catSummary('hm', 'hangmanSetup')) +
+      '<div class="panel">' + TP.toggle(t('hm.own'), t('hm.ownHint'), c.own, 'hmown') + '</div>' + TP.diffChips() + '<button class="btn lilac" data-act="hmstart">' + T('hm.start') + '</button>';
   };
-  A.hmcat = function (k) { S.cfg.hm.cat = k; TP.render(); };
   A.hmstart = function () {
     var c = S.cfg.hm;
-    if (c.cat === 'own') { TP.go('hangmanOwn', {}); return; }
-    TP.go('hangman', newGame(pickWord(c.cat)));
+    if (c.own) { TP.go('hangmanOwn', {}); return; }
+    TP.go('hangman', newGame(pickWord(c.cats)));
   };
   V.hangmanOwn = function () {
     return TP.top(t('g.hangman'), 'hangmanSetup') + '<form class="stack" data-form="hmown"><div class="panel"><p class="hint">' + T('hm.ownTitle') + '</p>' +

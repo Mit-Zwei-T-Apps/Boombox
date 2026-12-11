@@ -158,6 +158,7 @@ Boombox is a home-made project and is not affiliated with the app Splash.
 
 
 ## Solo, Bots & Schwierigkeit
+- Themen: im Stil von Splash mit Reitern und Karten, mehrere Kategorien gleichzeitig wählbar (Imposter, Hangman, online).
 - Schach: gegen Bot (3 Stufen) oder zu zweit an einem Handy, mit Rochade, en passant und Umwandlung.
 - Solo-Spiele: Wordle (Wortraten), Memory, Reaktionstest.
 - 2-Spieler-Duelle, 4-Spieler-Modi und Dots & Boxes lassen sich allein gegen Bots spielen; Schwierigkeit: leicht/mittel/schwer.

@@ -36,7 +36,7 @@ var me = null;       // signed-in user or null
 var soundOn = true, audio = null, timers = [];
 var S = {
   screen: 'home', players: loadPlayers(), g: {}, pass: null, b: null, q: null, msg: null, after: null,
-  on: {}, cfg: { sketch: { rounds: 2 }, boxes: { n: 5 }, imp: { cat: 'all', n: 1, tip: true }, hm: { cat: 'all' }, diff: 'medium', duelBot: false, quadBots: 0, spy: { min: 8 }, wolf: { on: { seer: true }, wolves: 0, narrator: false, bots: 0 } }
+  on: {}, cfg: { sketch: { rounds: 2 }, boxes: { n: 5 }, imp: { cats: [], n: 1, tip: true }, hm: { cats: [], own: false }, diff: 'medium', duelBot: false, quadBots: 0, spy: { min: 8 }, wolf: { on: { seer: true }, wolves: 0, narrator: false, bots: 0 } }
 };
 
 /* ---------- helpers ---------- */
@@ -57,6 +57,19 @@ function D(name) {
   if (!c || !c.length) return base;
   if (name === 'words') { var o = Object.assign({}, base); o.custom = { label: t('custom'), list: c }; return o; }
   return base.concat(c);
+}
+var CATMETA = {"food": {"i": "🍕", "t": "general", "p": 1}, "animals": {"i": "🐶", "t": "general", "p": 1}, "places": {"i": "📍", "t": "general", "p": 0}, "things": {"i": "🧸", "t": "general", "p": 0}, "jobs": {"i": "👷", "t": "general", "p": 0}, "sports": {"i": "🏅", "t": "sport", "p": 0}, "countries": {"i": "🌍", "t": "general", "p": 0}, "vehicles": {"i": "🚗", "t": "general", "p": 0}, "clothes": {"i": "👕", "t": "general", "p": 0}, "nature": {"i": "🌋", "t": "general", "p": 0}, "school": {"i": "🎒", "t": "general", "p": 0}, "music": {"i": "🎸", "t": "ent", "p": 0}, "fantasy": {"i": "🐉", "t": "ent", "p": 0}, "custom": {"i": "👆", "t": "own", "p": 0}, "easy": {"i": "📖", "t": "general", "p": 1}, "christmas": {"i": "🎄", "t": "general", "p": 1}, "youth": {"i": "💬", "t": "ent", "p": 1}, "boomer": {"i": "🧓", "t": "ent", "p": 1}, "cartoons": {"i": "🐶", "t": "ent", "p": 0}, "superheroes": {"i": "🦸", "t": "ent", "p": 0}, "anime": {"i": "⚡", "t": "ent", "p": 0}, "movies": {"i": "🎬", "t": "ent", "p": 1}, "games": {"i": "🎮", "t": "ent", "p": 1}, "brands": {"i": "🏷️", "t": "general", "p": 0}, "boardgames": {"i": "🎲", "t": "sport", "p": 0}, "football": {"i": "⚽", "t": "sport", "p": 1}};
+var CATTABS = [['own', '👆'], ['pop', '🔥'], ['general', '🌍'], ['ent', '🎬'], ['sport', '🏆']];
+/* topic picker (like in Splash): tabs, cards, several topics at once */
+function catPool(words, cats) {
+  var keys = (cats || []).filter(function (k) { return words[k]; });
+  if (!keys.length) keys = Object.keys(words);
+  return [].concat.apply([], keys.map(function (k) { return words[k].list; }));
+}
+function catSummary(key, back) {
+  var words = D('words'), sel = (S.cfg[key].cats || []).filter(function (k) { return words[k]; });
+  var txt = !sel.length ? t('cat.allCats') : sel.length <= 2 ? sel.map(function (k) { return words[k].label; }).join(', ') : t('cat.nSel', { n: sel.length });
+  return '<div class="panel"><div class="label">' + T('imp.topic') + '</div><button class="catsum" data-act="catopen" data-a="' + key + '" data-b="' + back + '"><span>' + esc(txt) + '</span><i aria-hidden="true">›</i></button></div>';
 }
 function rnd() { try { var u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] / 4294967296; } catch (e) { return Math.random(); } }
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
@@ -300,11 +313,7 @@ function startPass(items, done) { S.pass = { items: items, i: 0, shown: false, d
 V.impSetup = function () {
   var c = S.cfg.imp, n = S.players.length, maxI = Math.max(1, Math.floor((n - 1) / 2)), words = D('words');
   if (c.n > maxI) c.n = maxI;
-  var cats = ['all'].concat(Object.keys(words)).map(function (k) {
-    return '<button class="chip' + (c.cat === k ? ' on' : '') + '" data-act="impcat" data-a="' + k + '">' + (k === 'all' ? T('imp.all') : esc(words[k].label)) + '</button>';
-  }).join('');
-  return top(t('g.impostor')) +
-    '<div class="panel"><div class="label">' + T('imp.topic') + '</div><div class="chips">' + cats + '</div></div>' +
+  return top(t('g.impostor')) + catSummary('imp', 'impSetup') +
     stepper(t('imp.count'), c.n, 'imp', t('imp.hint', { n: n, max: maxI })) +
     '<div class="panel">' + toggle(t('imp.tipOpt'), t('imp.tipOpt.d'), c.tip, 'imptip') + '</div>' +
     '<button class="btn coral" data-act="impStart">' + T('imp.deal') + '</button>';
@@ -726,11 +735,11 @@ A.step = function (k, d) {
 A.tog = function (k) {
   var c = S.cfg.wolf;
   if (k === 'imptip') S.cfg.imp.tip = !S.cfg.imp.tip;
+  else if (k === 'hmown') S.cfg.hm.own = !S.cfg.hm.own;
   else if (k === 'narrator') c.narrator = !c.narrator;
   else if (k.indexOf('role:') === 0) { var r = k.slice(5); c.on[r] = !c.on[r]; }
   render();
 };
-A.impcat = function (k) { S.cfg.imp.cat = k; render(); };
 A.reveal = function () { stopAll(); S.g.reveal = true; render(); };
 A.unreveal = function () { S.g.reveal = false; render(); };
 A.clock = function (sec) { runClock(+sec); };
@@ -742,14 +751,40 @@ A.pnext = function () {
 };
 A.snd = function () { soundOn = !soundOn; render(); };
 
+/* topic picker screens */
+A.catopen = function (key, back) { S.catCtx = { key: key, back: back }; if (!S.catTab) S.catTab = 'pop'; go('catPick'); };
+A.cattab = function (k) { S.catTab = k; render(); window.scrollTo(0, 0); };
+A.cattog = function (k) {
+  var c = S.cfg[S.catCtx.key], i = c.cats.indexOf(k);
+  if (i === -1) c.cats.push(k); else c.cats.splice(i, 1);
+  var y = window.scrollY; render(); window.scrollTo(0, y);
+};
+A.catall = function () { S.cfg[S.catCtx.key].cats = []; render(); };
+V.catPick = function () {
+  var ctx = S.catCtx || { key: 'imp', back: 'impSetup' }, words = D('words'), c = S.cfg[ctx.key], tab = S.catTab || 'pop';
+  var tabs = CATTABS.filter(function (x) { return x[0] !== 'own' || words.custom; }).map(function (x) {
+    return '<button class="ctab' + (tab === x[0] ? ' on' : '') + '" data-act="cattab" data-a="' + x[0] + '"><span aria-hidden="true">' + x[1] + '</span> ' + T('cat.tab.' + x[0]) + '</button>';
+  }).join('');
+  var keys = Object.keys(words).filter(function (k) { var m = CATMETA[k] || { t: 'general', p: 0 }; return tab === 'pop' ? m.p : m.t === tab; });
+  var cards = keys.map(function (k) {
+    var m = CATMETA[k] || { i: '🔖' }, on = c.cats.indexOf(k) !== -1;
+    return '<button class="catc' + (on ? ' on' : '') + '" data-act="cattog" data-a="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="cico" aria-hidden="true">' + m.i + '</span>' +
+      '<span class="ctx"><b>' + esc(words[k].label) + '</b><small>' + esc(words[k].desc || '') + '</small></span><span class="chk" aria-hidden="true">' + (on ? '✓' : '') + '</span></button>';
+  }).join('');
+  var n = c.cats.filter(function (k) { return words[k]; }).length;
+  return top(t('cat.title'), ctx.back) + '<div class="ctabs" role="tablist">' + tabs + '</div>' +
+    '<div class="catbar"><span>' + (n ? T('cat.nSel', { n: n }) : T('cat.allCats')) + '</span>' + (n ? '<button class="chip" data-act="catall">' + T('cat.reset') + '</button>' : '') + '</div>' +
+    (tab === 'own' ? '<p class="hint">' + T('cat.ownHint') + '</p>' : '') + '<div class="cats">' + cards + '</div>' +
+    '<button class="btn lilac catdone" data-act="go" data-a="' + ctx.back + '">' + T('cat.done') + '</button>';
+};
 /* Impostor */
 A.impStart = function () {
   var c = S.cfg.imp, words = D('words'), keys = Object.keys(words);
-  var pool = c.cat === 'all' || !words[c.cat] ? [].concat.apply([], keys.map(function (k) { return words[k].list; })) : words[c.cat].list;
+  var pool = catPool(words, c.cats), sel1 = c.cats.filter(function (k) { return words[k]; });
   var word = pickFresh(pool, 'imp'), idx = shuffle(S.players.map(function (_, i) { return i; })).slice(0, c.n);
   var imps = idx.map(function (i) { return S.players[i]; });
   var rk = keys.filter(function (k) { return words[k].list.indexOf(word) !== -1; })[0];
-  var catLabel = c.tip ? (rk ? words[rk].label : null) : (c.cat !== 'all' && words[c.cat] ? words[c.cat].label : null), letter = String(word).charAt(0).toUpperCase();
+  var catLabel = c.tip ? (rk ? words[rk].label : null) : (sel1.length === 1 ? words[sel1[0]].label : null), letter = String(word).charAt(0).toUpperCase();
   var items = S.players.map(function (name, i) {
     var isImp = idx.indexOf(i) > -1;
     var html = isImp ?
@@ -982,7 +1017,7 @@ function init() {
       return loadLang(detectLang());
     })
     .then(function () {
-      var TPo = { S: S, V: V, A: A, F: F, t: t, T: T, esc: esc, has: function (k) { return L[k] !== undefined || EN[k] !== undefined; }, api: api, toast: toast, go: go, render: render,
+      var TPo = { S: S, V: V, A: A, F: F, t: t, T: T, esc: esc, has: function (k) { return L[k] !== undefined || EN[k] !== undefined; }, api: api, toast: toast, go: go, render: render, catSummary: catSummary, catPool: catPool,
         beep: beep, buzz: buzz, fmt: fmt, bombSvg: bombSvg, top: top, msgBox: msgBox, setMsg: setMsg, lang: function () { return lang; }, me: function () { return me; }, D: D,
         stepper: stepper, toggle: toggle, diffChips: diffChips, D: D, SPECIALS: SPECIALS, wolfCounts: wolfCounts, serverOnline: function () { return true; }, speak: speak, voiceBtn: voiceBtn, canSpeak: canSpeak };
       if (window.TPDuel) window.TPDuel(TPo);
