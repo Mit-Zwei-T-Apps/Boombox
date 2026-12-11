@@ -5,7 +5,7 @@
 var GAMES = {
   impostor: { min: 3, max: 20, cls: 'c-impostor', stat: 'impostor' },
   spy: { min: 3, max: 20, cls: 'c-spy', stat: 'spy' },
-  wolf: { min: 5, max: 20, cls: 'c-wolf', stat: 'werewolf' },
+  wolf: { min: 1, max: 20, cls: 'c-wolf', stat: 'werewolf' },
   wouldrather: { min: 2, max: 20, cls: 'c-wouldrather', stat: 'wouldrather' },
   bomb: { min: 2, max: 20, cls: 'c-bomb', stat: 'bomb' },
   never: { min: 2, max: 20, cls: 'c-never', stat: 'never' },
@@ -36,7 +36,7 @@ var me = null;       // signed-in user or null
 var soundOn = true, audio = null, timers = [];
 var S = {
   screen: 'home', players: loadPlayers(), g: {}, pass: null, b: null, q: null, msg: null, after: null,
-  on: {}, cfg: { sketch: { rounds: 2 }, boxes: { n: 5 }, imp: { cat: 'all', n: 1, tip: true }, hm: { cat: 'all' }, diff: 'medium', duelBot: false, quadBots: 0, spy: { min: 8 }, wolf: { on: { seer: true }, wolves: 0, narrator: false } }
+  on: {}, cfg: { sketch: { rounds: 2 }, boxes: { n: 5 }, imp: { cat: 'all', n: 1, tip: true }, hm: { cat: 'all' }, diff: 'medium', duelBot: false, quadBots: 0, spy: { min: 8 }, wolf: { on: { seer: true }, wolves: 0, narrator: false, bots: 0 } }
 };
 
 /* ---------- helpers ---------- */
@@ -350,7 +350,7 @@ V.spyPlay = function () {
 /* Werewolf */
 function nPlayers() { return S.screen === 'room' && S.on.R ? S.on.R.players.length : S.players.length; }
 function wolfCounts(online) {
-  var c = S.cfg.wolf, n = online ? nPlayers() : S.players.length;
+  var c = S.cfg.wolf, n = online ? nPlayers() : S.players.length + (c.bots || 0);
   var sp = SPECIALS.filter(function (r) { return c.on[r]; }).length;
   var maxW = Math.max(1, n - sp - 1);
   var w = c.wolves > 0 ? c.wolves : Math.max(1, Math.round(n / 4));
@@ -363,6 +363,7 @@ V.wolfSetup = function () {
   var tg = SPECIALS.map(function (r) { return toggle(t('role.' + r), t('role.' + r + '.t'), !!c.on[r], 'role:' + r); }).join('');
   return top(t('g.wolf')) +
     '<div class="panel"><div class="label">' + T('wolf.special') + '</div>' + tg + '</div>' +
+    stepper(t('wolf.bots'), c.bots || 0, 'wbots', t('wolf.bots.d')) + (c.bots ? diffChips() : '') +
     stepper(t('wolf.count'), k.w, 'wolves') +
     '<div class="panel"><div class="label">' + T('wolf.dist') + '</div><ul class="list">' +
     '<li><span>' + T('wolf.count') + '</span><span>' + k.w + '</span></li>' +
@@ -389,12 +390,12 @@ function wolfDeaths(W) {
 /* the text the moderator voice reads for the current screen */
 function wolfSpeech(W) {
   var X = S.g, p = W.phase;
-  if (p === 'night') return (X.sayNight ? t('nar.night') + joke('night') + ' ' : '') + t(NAR[W.step]);
+  if (p === 'night') return (X.stage === 'act' ? '' : (X.sayNight ? t('nar.night') + joke('night') + ' ' : X.slept ? t('nar.sleep') + ' ' : '')) + t((X.stage === 'act' ? 'nar.pick.' : 'nar.wake.') + W.step);
   if (p === 'dawn') return t('nar.dawn') + joke('dawn') + ' ' + (W.announce.length ? t('nar.died', { names: wolfDeaths(W) }) + joke('died') : t('nar.noDeaths') + joke('noDeaths'));
   if (p === 'hunter') return t('nar.hunter');
   if (p === 'vote') return t('nar.vote') + joke('vote');
   if (p === 'voteResult') return W.last.kind === 'elim' ? t('nar.elim', { name: W.players[W.last.id].name, role: t('role.' + W.players[W.last.id].role) }) + joke('elim') : W.last.kind === 'idiot' ? t('nar.idiot', { name: W.players[W.last.id].name }) : t('nar.tie') + joke('tie');
-  if (p === 'end') return t(W.winner === 'village' ? 'ww.winVillage' : 'ww.winWolves') + joke('win');
+  if (p === 'end') return t(({ village: 'ww.winVillage', wolves: 'ww.winWolves', lovers: 'ww.winLovers' })[W.winner]) + joke('win');
   return '';
 }
 V.wolfPlay = function () {
@@ -411,22 +412,28 @@ V.wolfPlay = function () {
     g.max = 1;
     if (st === 'cupid') g.max = 2;
     if (st === 'guardian') targets = alive.filter(function (i) { return i !== W.lastGuard; });
-    if (st === 'wolves') targets = alive.filter(function (i) { return W.players[i].role !== 'werewolf'; });
-    if (st === 'seer') targets = alive.filter(function (i) { return W.players[i].role !== 'seer'; });
-    if (st === 'witch') targets = alive.filter(function (i) { return W.players[i].role !== 'witch'; });
-    body = '<p class="script">' + T(NAR[st]) + '</p>';
+    /* every step lists all living players, so the list itself never hints at anyone's role */
+    var stage = g.stage || 'wake';
+    body = '<p class="script">' + T(stage === 'wake' ? 'nar.wake.' + st : 'nar.pick.' + st) + '</p>';
     if (!who.length) {
       body += '<p class="hint">' + T('wolf.deadRole') + '</p><button class="btn lilac" data-act="wgo">' + T('wolf.next') + '</button>';
+    } else if (stage === 'wake') {
+      body += '<p class="hint">' + T('ww.wakeHint') + '</p><button class="btn lilac" data-act="wwake">' + T('ww.awake') + '</button>';
     } else if (st === 'witch') {
       body += '<div class="panel">' + (W.act.victim !== null ? '<p>' + T('wolf.victim', { name: W.players[W.act.victim].name }) + '</p>' : '<p>' + T('wolf.noVictim') + '</p>') +
         (W.potions.heal && W.act.victim !== null ? '<button class="chip' + (g.heal ? ' on' : '') + '" data-act="wheal">' + T('ww.heal') + '</button>' : '') +
         (W.potions.poison ? '<div class="label">' + T('ww.poison') + '</div>' + wolfChips(W, targets, sel) : '') + '</div>' +
         '<button class="btn lilac" data-act="wgo">' + T('ww.confirm') + '</button>';
     } else {
-      var seerRes = '';
-      if (st === 'seer' && sel.length === 1) seerRes = '<p class="ok">' + T(W.players[sel[0]].role === 'werewolf' ? 'ww.seerRes' : 'ww.seerNo', { name: W.players[sel[0]].name }) + '</p>';
-      body += '<div class="panel"><div class="label">' + T('wolf.select') + '</div>' + wolfChips(W, targets, sel) + seerRes + '</div>' +
-        '<button class="btn lilac" data-act="wgo"' + (sel.length === g.max ? '' : ' disabled') + '>' + T('ww.confirm') + '</button>';
+      if (st === 'seer') {
+        var looked = g.seen !== null && g.seen !== undefined;
+        body += '<div class="panel"><div class="label">' + T('wolf.select') + '</div>' + (looked ? wolfChips(W, [g.seen], [g.seen]) : wolfChips(W, targets, sel)) +
+          (looked ? '<p class="ok">' + T(W.players[g.seen].role === 'werewolf' ? 'ww.seerRes' : 'ww.seerNo', { name: W.players[g.seen].name }) + '</p>' : '') + '</div>' +
+          (looked ? '<button class="btn lilac" data-act="wgo">' + T('ww.confirm') + '</button>' : '<button class="btn lilac" data-act="wlook"' + (sel.length === 1 ? '' : ' disabled') + '>' + T('ww.look') + '</button>');
+      } else {
+        body += '<div class="panel"><div class="label">' + T('wolf.select') + '</div>' + wolfChips(W, targets, sel) + '</div>' +
+          '<button class="btn lilac" data-act="wgo"' + (sel.length === g.max ? '' : ' disabled') + '>' + T('ww.confirm') + '</button>';
+      }
     }
   } else if (p === 'dawn') {
     body = '<p class="script">' + T('nar.dawn') + '</p><div class="panel">' + (W.announce.length ? '<p>' + T('nar.died', { names: wolfDeaths(W) }) + '</p>' : '<p>' + T('nar.noDeaths') + '</p>') + '</div>' +
@@ -445,15 +452,15 @@ V.wolfPlay = function () {
   } else if (p === 'voteResult') {
     body = '<div class="panel"><p>' + esc(wolfSpeech(W)) + '</p></div><button class="btn lilac" data-act="wgo">' + T('wolf.next') + '</button>';
   } else {
-    body = '<div class="role ' + (W.winner === 'village' ? 'r-aqua' : 'r-coral') + '"><h2>' + T(W.winner === 'village' ? 'ww.winVillage' : 'ww.winWolves') + '</h2></div>' +
+    body = '<div class="role ' + ({ village: 'r-aqua', lovers: 'r-pink' }[W.winner] || 'r-coral') + '"><h2>' + T(({ village: 'ww.winVillage', wolves: 'ww.winWolves', lovers: 'ww.winLovers' })[W.winner]) + '</h2></div>' +
       '<div class="panel"><ul class="list">' + W.players.map(function (a) { return '<li><span>' + esc(a.name) + (a.alive ? '' : ' ✝') + '</span><span>' + T('role.' + a.role) + '</span></li>'; }).join('') + '</ul></div>' +
       '<button class="btn lilac" data-act="go" data-a="home">' + T('bomb.finish') + '</button>';
   }
   S.after = function () { if (g.speakKey !== wolfKey(W)) { g.speakKey = wolfKey(W); var sp = wolfSpeech(W); g.sayNight = false; speak(sp); } };
   return '<div class="stage"><span class="tag ' + (tagNight ? 'night' : 'day') + '">' + (tagNight ? T('wolf.night') : T('wolf.day')) + ' ' + W.night + '</span>' + (g.narr ? '<p class="hint">' + T('wolf.narrOn') + '</p>' : '') + body +
-    '<div class="row">' + voiceBtn() + (canSpeak() ? '<button class="chip" data-act="wsay">' + T('voice.again') + '</button>' : '') + '<button class="chip" data-act="wreveal">' + T('wolf.rolesShow') + '</button></div>' + wolfBoard(W) + '</div>';
+    '<div class="row">' + voiceBtn() + (canSpeak() ? '<button class="chip" data-act="wsay">' + T('voice.again') + '</button>' : '') + (p === 'end' ? '<button class="chip" data-act="wreveal">' + T('wolf.rolesShow') + '</button>' : '') + '</div>' + wolfBoard(W) + '</div>';
 };
-function wolfKey(W) { return W.phase + ':' + W.night + ':' + (W.step || '') + ':' + W.announce.length + ':' + (W.last ? W.last.kind + W.last.id : ''); }
+function wolfKey(W) { return W.phase + ':' + W.night + ':' + (W.step || '') + ':' + (S.g.stage || 'wake') + ':' + W.announce.length + ':' + (W.last ? W.last.kind + W.last.id : ''); }
 
 /* Who would rather */
 V.wouldrather = function () {
@@ -712,6 +719,7 @@ A.step = function (k, d) {
   if (k === 'spy') S.cfg.spy.min = Math.min(20, Math.max(2, S.cfg.spy.min + d));
   if (k === 'boxes') S.cfg.boxes.n = Math.min(7, Math.max(3, S.cfg.boxes.n + d));
   if (k === 'sketch') S.cfg.sketch.rounds = Math.min(4, Math.max(1, S.cfg.sketch.rounds + d));
+  if (k === 'wbots') S.cfg.wolf.bots = Math.min(12, Math.max(0, (S.cfg.wolf.bots || 0) + d));
   if (k === 'wolves') { var c = wolfCounts(S.screen === 'room'); S.cfg.wolf.wolves = Math.min(c.maxW, Math.max(1, c.w + d)); }
   render();
 };
@@ -771,7 +779,8 @@ A.spyStart = function () {
 
 /* Werewolf */
 A.wolfStart = function () {
-  var c = S.cfg.wolf, list = S.players.slice(), narr = c.narrator ? true : null;
+  var c = S.cfg.wolf, list = S.players.slice(), narr = c.narrator ? true : null, nb = c.bots || 0, hn = list.length, bi;
+  for (bi = 1; bi <= nb; bi++) list.push(t('duel.botN', { n: bi }));
   var k = wolfCounts();
   if (!k.ok) { toast(t('wolf.tooFew')); return; }
   var roles = [], i;
@@ -779,33 +788,64 @@ A.wolfStart = function () {
   SPECIALS.forEach(function (r) { if (c.on[r]) roles.push(r); });
   while (roles.length < list.length) roles.push('villager');
   roles = shuffle(roles);
-  var assign = list.map(function (name, j) { return { name: name, role: roles[j] }; });
+  var assign = list.map(function (name, j) { return { name: name, role: roles[j], bot: j >= hn }; });
   var wolves = assign.filter(function (a) { return a.role === 'werewolf'; }).map(function (a) { return a.name; });
-  var items = assign.map(function (a) {
+  var items = assign.filter(function (a) { return !a.bot; }).map(function (a) {
     var extra = a.role === 'werewolf' && wolves.length > 1 ? '<p>' + T('wolf.pack', { names: wolves.filter(function (x) { return x !== a.name; }).join(', ') }) + '</p>' : '';
     return { name: a.name, html: '<div class="role ' + ROLE_CLS[a.role] + '"><p class="kicker">' + T('wolf.yourRole') + '</p><h2>' + T('role.' + a.role).toUpperCase() + '</h2><p>' + T('role.' + a.role + '.t') + '</p>' + extra + '</div>' };
   });
   recordGame('werewolf');
   var cfg = { on: Object.assign({}, c.on) };
-  startPass(items, function () { go('wolfPlay', { W: TPWolf.create(assign, cfg), narr: narr, reveal: false, sel: [], heal: false, speakKey: '', sayNight: true }); });
+  startPass(items, function () { go('wolfPlay', { W: wolfStartW(assign, cfg), narr: narr, reveal: false, sel: [], heal: false, speakKey: '', sayNight: true, stage: 'wake', slept: false }); });
 };
+function wolfStartW(assign, cfg) { var W = TPWolf.create(assign, cfg); W.hunch = { easy: 3, medium: 2, hard: 1 }[S.cfg.diff] || 2; wolfAuto(W); return W; }
+/* let the bots play every step that no human takes part in */
+function wolfAuto(W) {
+  var n = 0, hum, nb;
+  while (n++ < 300) {
+    hum = TPWolf.humansAlive(W).length;
+    if (W.phase === 'night') {
+      var acts = TPWolf.actors(W, W.step);
+      if (acts.every(function (i) { return TPWolf.isBot(W, i); }) && (acts.length || TPWolf.stepIsBotOnly(W, W.step))) { TPWolf.botNight(W); continue; }
+      break;
+    } else if (W.phase === 'hunter') {
+      if (TPWolf.isBot(W, W.hunterQ[0])) { TPWolf.shoot(W, TPWolf.botShoot(W)); continue; }
+      break;
+    } else if (W.phase === 'vote' && !hum) { wolfBotVote(W, 0); continue; }
+    else if (W.phase === 'dawn' && !hum) { TPWolf.leaveDawn(W); continue; }
+    else if (W.phase === 'voteResult' && !hum) { TPWolf.leaveVote(W); continue; }
+    else break;
+  }
+}
+/* humansVote: the table's choice (counts once per living human); bots add their own votes */
+function wolfBotVote(W, humanTarget) {
+  var tally = {}, hum = TPWolf.humansAlive(W).length, best = null, bv = 0, tie = false;
+  if (humanTarget !== null && humanTarget !== undefined) tally[humanTarget] = hum;
+  W.players.forEach(function (p, i) { if (p.alive && p.bot) { var v = TPWolf.botVote(W, i); if (v !== null && v !== undefined) tally[v] = (tally[v] || 0) + 1; } });
+  Object.keys(tally).forEach(function (k) { if (tally[k] > bv) { bv = tally[k]; best = +k; tie = false; } else if (tally[k] === bv) tie = true; });
+  TPWolf.vote(W, tie || best === null ? null : best);
+}
 A.wsel = function (i) {
   var g = S.g, k = +i, p = g.sel.indexOf(k);
+  if (g.seen !== null && g.seen !== undefined) return; /* the seer only gets one look */
+  if (g.W.phase === 'night' && g.W.step === 'wolves' && g.W.players[k].role === 'werewolf') { toast(t('wolf.noWolf')); return; }
   if (p !== -1) g.sel.splice(p, 1); else { if (g.sel.length >= (g.max || 1)) g.sel.shift(); g.sel.push(k); }
   render();
 };
+A.wlook = function () { var g = S.g; if (g.sel.length === 1 && (g.seen === null || g.seen === undefined)) { g.seen = g.sel[0]; render(); } };
+A.wwake = function () { S.g.stage = 'act'; S.g.sel = []; render(); };
 A.wheal = function () { S.g.heal = !S.g.heal; render(); };
-function wolfDone() { S.g.sel = []; S.g.heal = false; render(); window.scrollTo(0, 0); }
+function wolfDone() { wolfAuto(S.g.W); S.g.stage = 'wake'; S.g.slept = S.g.W.phase === 'night'; S.g.seen = null; S.g.sel = []; S.g.heal = false; render(); window.scrollTo(0, 0); }
 A.wgo = function () {
   var g = S.g, W = g.W, p = W.phase, sel = g.sel.slice();
   if (p === 'night') { var wasLast = TPWolf.actors(W, W.step).length === 0; TPWolf.submit(W, wasLast ? {} : { targets: sel, heal: g.heal }); }
   else if (p === 'dawn') TPWolf.leaveDawn(W);
   else if (p === 'hunter') TPWolf.shoot(W, sel[0]);
-  else if (p === 'vote') TPWolf.vote(W, sel[0]);
+  else if (p === 'vote') wolfBotVote(W, sel[0]);
   else if (p === 'voteResult') { var before = W.night; TPWolf.leaveVote(W); if (W.night !== before) g.sayNight = true; }
   wolfDone();
 };
-A.wnone = function () { var W = S.g.W; if (W.phase === 'hunter') TPWolf.shoot(W, null); else if (W.phase === 'vote') TPWolf.vote(W, null); wolfDone(); };
+A.wnone = function () { var W = S.g.W; if (W.phase === 'hunter') TPWolf.shoot(W, null); else if (W.phase === 'vote') wolfBotVote(W, null); wolfDone(); };
 A.voicepick = function () {
   var vl = voicesFor(), i = -1; vl.forEach(function (v, k) { if (v.name === VSET.name) i = k; });
   i++; VSET.name = i >= vl.length ? '' : vl[i].name; saveVset(); render(); speak(t('voice.pick') + ' ' + (VSET.name || t('voice.auto')), true);
@@ -820,7 +860,7 @@ A.pwshow = function (id) {
   el.type = show ? 'text' : 'password';
   var b = el.parentNode.querySelector('.pwb'); if (b) { b.textContent = t(show ? 'pw.hide' : 'pw.show'); b.setAttribute('aria-pressed', show ? 'true' : 'false'); }
 };
-A.wreveal = function () { S.g.reveal = true; render(); };
+A.wreveal = function () { if (S.g.W.phase !== 'end') return; /* never leak roles mid-game */ S.g.reveal = true; render(); };
 
 /* Who would rather */
 A.qnext = function () {

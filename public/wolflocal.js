@@ -5,7 +5,7 @@ window.TPWolf = (function () {
 
   function create(assign, cfg) {
     var W = {
-      players: assign.map(function (a) { return { name: a.name, role: a.role, alive: true, idiotOut: false }; }),
+      players: assign.map(function (a) { return { name: a.name, role: a.role, alive: true, idiotOut: false, bot: !!a.bot }; }),
       cfg: cfg, night: 1, phase: 'night', step: null, lovers: null, potions: { heal: true, poison: true }, lastGuard: null,
       elderHit: false, powersOff: false, idiotShown: {}, hunterQ: [], log: [], act: {}, announce: [], winner: null, seer: null, after: null, last: null
     };
@@ -57,6 +57,7 @@ window.TPWolf = (function () {
   }
   function win(W) {
     var al = alive(W), w = al.filter(function (i) { return W.players[i].role === 'werewolf'; }).length, o = al.length - w;
+    if (W.lovers && al.length === 2 && al.indexOf(W.lovers[0]) !== -1 && al.indexOf(W.lovers[1]) !== -1 && w === 1) { W.winner = 'lovers'; return true; } /* a mixed couple wins when only they are left */
     if (w === 0) { W.winner = 'village'; return true; }
     if (w >= o) { W.winner = 'wolves'; return true; }
     return false;
@@ -97,5 +98,58 @@ window.TPWolf = (function () {
     if (W.hunterQ.length) { W.phase = 'hunter'; W.after = 'night'; } else nextNight(W);
   }
   function nextNight(W) { W.night++; startNight(W); }
-  return { create: create, alive: alive, actors: actors, submit: submit, leaveDawn: leaveDawn, shoot: shoot, vote: vote, leaveVote: leaveVote };
+  /* ---- bots: computer players for solo play ---- */
+  function rf() { var u = new Uint32Array(1); try { crypto.getRandomValues(u); } catch (e) { u[0] = Math.floor(Math.random() * 4294967295); } return u[0] / 4294967296; }
+  function pickOf(a) { return a.length ? a[Math.floor(rf() * a.length)] : null; }
+  function isBot(W, i) { return !!W.players[i].bot; }
+  function humansAlive(W) { return alive(W).filter(function (i) { return !isBot(W, i); }); }
+  function roleOf(step) { return { cupid: 'cupid', guardian: 'guardian', wolves: 'werewolf', seer: 'seer', witch: 'witch' }[step]; }
+  /* true when nobody at the table plays this night role, so the step can run by itself */
+  function stepIsBotOnly(W, step) {
+    var r = roleOf(step);
+    return !W.players.some(function (p) { return p.role === r && !p.bot; });
+  }
+  function botNight(W) {
+    var s = W.step, al = alive(W), acts = actors(W, s), me = acts[0], t = [], heal = false, i, c;
+    W.known = W.known || {}; W.checked = W.checked || {};
+    if (!acts.length) { submit(W, {}); return; }
+    if (s === 'cupid') { var a = al.slice(); t = []; while (t.length < 2 && a.length) t.push(a.splice(Math.floor(rf() * a.length), 1)[0]); }
+    else if (s === 'guardian') { var g = al.filter(function (x) { return x !== W.lastGuard; }); t = [pickOf(g)]; }
+    else if (s === 'wolves') {
+      var pool = al.filter(function (x) { return W.players[x].role !== 'werewolf'; });
+      var humans = pool.filter(function (x) { return !isBot(W, x); });
+      t = [pickOf(humans.length && rf() < 0.6 ? humans : pool)];
+    } else if (s === 'seer') {
+      var o = al.filter(function (x) { return x !== me && !W.checked[x]; });
+      var tg = pickOf(o); if (tg !== null) { W.checked[tg] = true; if (W.players[tg].role === 'werewolf') W.known[tg] = true; t = [tg]; }
+    } else if (s === 'witch') {
+      heal = W.potions.heal && W.act.victim !== null && rf() < 0.75;
+      var kn = al.filter(function (x) { return W.known[x]; });
+      if (W.potions.poison) {
+        if (kn.length) t = [kn[0]];
+        else if (W.night >= 3 && rf() < 0.2) t = [pickOf(al.filter(function (x) { return x !== me; }))];
+      }
+    }
+    t = t.filter(function (x) { return x !== null && x !== undefined; });
+    submit(W, { targets: t, heal: heal });
+  }
+  function botVote(W, voter) {
+    var al = alive(W).filter(function (x) { return x !== voter; }), me = W.players[voter];
+    W.known = W.known || {};
+    if (me.role === 'werewolf') {
+      var tg = al.filter(function (x) { return W.players[x].role !== 'werewolf'; });
+      if (W.wolfPick === undefined || W.wolfPick === null || tg.indexOf(W.wolfPick) === -1) W.wolfPick = pickOf(tg);
+      return rf() < 0.4 ? W.wolfPick : pickOf(tg); /* wolves don't always agree */
+    }
+    if (me.role === 'seer') { var k = al.filter(function (x) { return W.known[x]; }); if (k.length) return k[0]; }
+    /* villagers have a faint hunch: wolves are a bit more likely to be suspected (difficulty hook) */
+    var hunch = W.hunch || 2, w = [];
+    al.forEach(function (x) { w.push(x); if (W.players[x].role === 'werewolf') for (var q = 1; q < hunch; q++) w.push(x); });
+    return pickOf(w);
+  }
+  function botShoot(W) {
+    var me = W.hunterQ[0], al = alive(W).filter(function (x) { return x !== me; }), k = al.filter(function (x) { return W.known && W.known[x]; });
+    return k.length ? k[0] : pickOf(al);
+  }
+  return { create: create, botNight: botNight, botVote: botVote, botShoot: botShoot, stepIsBotOnly: stepIsBotOnly, humansAlive: humansAlive, isBot: isBot, alive: alive, actors: actors, submit: submit, leaveDawn: leaveDawn, shoot: shoot, vote: vote, leaveVote: leaveVote };
 }());

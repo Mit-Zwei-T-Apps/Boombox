@@ -60,7 +60,7 @@ function narrate(g) {
   else if (g.phase === 'voteResult' && g.lastResult) {
     var r = g.lastResult;
     txt = r.kind === 'elim' ? t('nar.elim', { name: nm(r.id), role: t('role.' + (g.log.filter(function (x) { return x.k === 'elim' && x.id === r.id; }).pop() || {}).role) }) : r.kind === 'idiot' ? t('nar.idiot', { name: nm(r.id) }) : t('nar.tie');
-  } else if (g.phase === 'end') txt = t(g.winner === 'village' ? 'ww.winVillage' : 'ww.winWolves');
+  } else if (g.phase === 'end') txt = t(({ village: 'ww.winVillage', wolves: 'ww.winWolves', lovers: 'ww.winLovers' })[g.winner]);
   if (txt) TP.speak(txt);
 }
 function onMessage(m) {
@@ -465,7 +465,7 @@ function wolf(v) {
   var vb = isHost() && TP.canSpeak() ? '<div class="row">' + TP.voiceBtn() + '</div>' : '';
   if (v.phase === 'end') {
     var rows = v.players.map(function (id) { return '<li><span>' + esc(pn(id)) + '</span><span>' + T('role.' + v.roles[id]) + (v.alive[id] ? '' : ' ✝') + '</span></li>'; }).join('');
-    return '<div class="stage"><div class="role r-' + (v.winner === 'village' ? 'aqua' : 'coral') + '"><h2>' + T(v.winner === 'village' ? 'ww.winVillage' : 'ww.winWolves') + '</h2></div>' +
+    return '<div class="stage"><div class="role r-' + ({ village: 'aqua', lovers: 'pink' }[v.winner] || 'coral') + '"><h2>' + T(({ village: 'ww.winVillage', wolves: 'ww.winWolves', lovers: 'ww.winLovers' })[v.winner]) + '</h2></div>' +
       '<div class="panel"><div class="label">' + T('ww.allRoles') + '</div><ul class="list">' + rows + '</ul></div>' + hostBtns('again') + '</div>';
   }
   var act = v.act, body = '';
